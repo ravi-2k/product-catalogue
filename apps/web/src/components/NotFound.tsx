@@ -1,8 +1,10 @@
 import { Link } from "react-router";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import styles from "./NotFound.module.css";
 
 /** A "this doesn't exist" message with a way back, used for unknown pages, products and categories. */
 export function NotFound({ title, message }: { title: string; message: string }) {
+  useDocumentTitle(title);
   return (
     <section className={styles.notFound}>
       <h1>{title}</h1>

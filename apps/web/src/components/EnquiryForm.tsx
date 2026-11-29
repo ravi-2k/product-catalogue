@@ -1,5 +1,6 @@
 import { enquiryInputSchema, type FieldErrors, type Product } from "@catalogue/shared";
 import { useId, useState, type FormEvent } from "react";
+import { Link } from "react-router";
 import { api, ApiError, type EnquiryFormValues } from "../api/client";
 import styles from "./EnquiryForm.module.css";
 
@@ -21,9 +22,14 @@ export function EnquiryForm({ product }: { product: Product }) {
 
   if (status === "sent") {
     return (
-      <p role="status" className={styles.thanks}>
-        Thank you! We&apos;ve received your enquiry about {product.title} and will be in touch soon.
-      </p>
+      <div className={styles.done}>
+        <p role="status" className={styles.thanks}>
+          Thank you! We&apos;ve received your enquiry about {product.title} and will be in touch soon.
+        </p>
+        <Link to={`/category/${product.category.slug}`} className={styles.continue}>
+          Continue browsing
+        </Link>
+      </div>
     );
   }
 

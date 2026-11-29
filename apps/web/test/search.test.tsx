@@ -84,6 +84,19 @@ describe("search", () => {
     expect(screen.queryByText("Enter a search term")).not.toBeInTheDocument();
   });
 
+  it("hides the empty-search hint as soon as the customer starts typing", async () => {
+    respondToSearch({});
+    const { user } = renderApp("/");
+    const searchbox = screen.getByRole("searchbox", { name: "Search products" });
+
+    await user.type(searchbox, "{Enter}");
+    expect(screen.getByText("Enter a search term")).toBeInTheDocument();
+
+    await user.type(searchbox, "r");
+
+    expect(screen.queryByText("Enter a search term")).not.toBeInTheDocument();
+  });
+
   it("tells the customer when no products match", async () => {
     respondToSearch({});
 

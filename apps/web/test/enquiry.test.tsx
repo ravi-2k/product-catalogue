@@ -43,6 +43,7 @@ describe("enquiry", () => {
       "Thank you! We've received your enquiry about Gold Dragon Ring and will be in touch soon.",
     );
     expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Continue browsing" })).toHaveAttribute("href", "/category/jewelery");
     expect(received).toEqual([
       {
         productId: "5",

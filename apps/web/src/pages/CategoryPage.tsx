@@ -2,15 +2,18 @@ import { useParams } from "react-router";
 import { api } from "../api/client";
 import { NotFound } from "../components/NotFound";
 import { ProductGrid } from "../components/ProductGrid";
-import { ErrorState, LoadingState } from "../components/StatusMessages";
+import { SkeletonGrid } from "../components/SkeletonGrid";
+import { ErrorState } from "../components/StatusMessages";
 import { useApi } from "../hooks/useApi";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import styles from "./CategoryPage.module.css";
 
 export function CategoryPage() {
   const { slug = "" } = useParams();
   const page = useApi((signal) => api.getCategoryPage(slug, signal), `category:${slug}`);
+  useDocumentTitle(page.status === "success" ? page.data.category.name : undefined);
 
-  if (page.status === "loading") return <LoadingState label="Loading category…" />;
+  if (page.status === "loading") return <SkeletonGrid label="Loading category…" count={8} />;
   if (page.status === "error") {
     if (page.error.code === "NOT_FOUND") {
       return <NotFound title="Category not found" message="This category doesn't exist. Try one from the menu above." />;

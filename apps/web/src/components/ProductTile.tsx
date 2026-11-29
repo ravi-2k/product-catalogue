@@ -1,6 +1,7 @@
 import type { Product } from "@catalogue/shared";
 import { Link } from "react-router";
 import { formatPrice } from "../lib/format";
+import { ProductImage } from "./ProductImage";
 import styles from "./ProductTile.module.css";
 
 /**
@@ -22,7 +23,7 @@ export function ProductTile({
     <li className={variant === "hero" ? `${styles.tile} ${styles.hero}` : styles.tile}>
       <Link to={`/product/${encodeURIComponent(product.id)}`} className={styles.link}>
         <div className={styles.stage}>
-          <img src={product.imageUrl} alt={product.title} loading="lazy" className={styles.image} />
+          <ProductImage src={product.imageUrl} alt={product.title} lazy className={styles.image} />
         </div>
         <div className={styles.body}>
           {showCategory && <span className={styles.category}>{product.category.name}</span>}

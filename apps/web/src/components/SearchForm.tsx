@@ -54,7 +54,10 @@ export function SearchForm() {
         aria-label="Search products"
         placeholder="Search products"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => {
+          setValue(e.target.value);
+          setHint(undefined);
+        }}
         aria-invalid={hint ? true : undefined}
         aria-describedby={hint ? hintId : undefined}
         className={styles.input}

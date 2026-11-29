@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { products } from "./support/fixtures";
@@ -31,5 +31,29 @@ describe("product details page", () => {
 
     expect(await screen.findByRole("heading", { name: "Product not found" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Back to the home page" })).toHaveAttribute("href", "/");
+  });
+});
+
+describe("product details page extras", () => {
+  it("suggests other products from the same category, without repeating this one", async () => {
+    server.use(http.get("/api/products/5", () => HttpResponse.json(products.ring)));
+
+    renderApp("/product/5");
+
+    const more = await screen.findByRole("region", { name: "More in Jewelery" });
+    const titles = within(more)
+      .getAllByRole("listitem")
+      .map((li) => li.textContent);
+    expect(titles).toEqual([expect.stringContaining("Silver Bracelet"), expect.stringContaining("Pearl Earrings")]);
+  });
+
+  it("shows a neutral placeholder when a product image fails to load", async () => {
+    server.use(http.get("/api/products/5", () => HttpResponse.json(products.ring)));
+    renderApp("/product/5");
+    const details = await screen.findByRole("article");
+
+    fireEvent.error(within(details).getByRole("img", { name: "Gold Dragon Ring" }));
+
+    expect(within(details).getByRole("img", { name: "Gold Dragon Ring (image unavailable)" })).toBeInTheDocument();
   });
 });
