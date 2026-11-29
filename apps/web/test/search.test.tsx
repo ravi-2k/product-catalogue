@@ -58,6 +58,32 @@ describe("search", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Featured products" })).toBeInTheDocument();
   });
 
+  it("hides the empty-search hint when the customer clicks outside the search box (after pressing Enter)", async () => {
+    respondToSearch({});
+    const { user } = renderApp("/");
+    const searchbox = screen.getByRole("searchbox", { name: "Search products" });
+
+    await user.type(searchbox, "{Enter}");
+    expect(screen.getByText("Enter a search term")).toBeInTheDocument();
+
+    await user.click(document.body);
+
+    expect(screen.queryByText("Enter a search term")).not.toBeInTheDocument();
+    expect(searchbox).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("hides the empty-search hint when the customer clicks outside (after clicking the Search button)", async () => {
+    respondToSearch({});
+    const { user } = renderApp("/");
+
+    await user.click(screen.getByRole("button", { name: "Search" }));
+    expect(screen.getByText("Enter a search term")).toBeInTheDocument();
+
+    await user.click(document.body);
+
+    expect(screen.queryByText("Enter a search term")).not.toBeInTheDocument();
+  });
+
   it("tells the customer when no products match", async () => {
     respondToSearch({});
 

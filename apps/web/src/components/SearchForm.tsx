@@ -1,5 +1,5 @@
 import { searchTermSchema } from "@catalogue/shared";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import styles from "./SearchForm.module.css";
 
@@ -16,6 +16,7 @@ export function SearchForm() {
   const [value, setValue] = useState(currentTerm);
   const [hint, setHint] = useState<string>();
   const hintId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Keep the box in sync when the URL changes (back/forward, or leaving the results page).
   useEffect(() => {
@@ -28,15 +29,23 @@ export function SearchForm() {
     const parsed = searchTermSchema.safeParse(value);
     if (!parsed.success) {
       setHint(parsed.error.issues[0]?.message);
+      // Put the cursor where the problem is (also keeps focus inside the form, so clicking away clears the hint).
+      inputRef.current?.focus();
       return;
     }
     setHint(undefined);
     navigate(`/search?q=${encodeURIComponent(parsed.data)}`);
   }
 
+  /** The hint is only useful while the customer is using the search box; clicking away dismisses it. */
+  function onBlur(event: FocusEvent<HTMLFormElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget)) setHint(undefined);
+  }
+
   return (
-    <form role="search" onSubmit={onSubmit} className={styles.form} noValidate>
+    <form role="search" onSubmit={onSubmit} onBlur={onBlur} className={styles.form} noValidate>
       <input
+        ref={inputRef}
         type="search"
         aria-label="Search products"
         placeholder="Search products"
