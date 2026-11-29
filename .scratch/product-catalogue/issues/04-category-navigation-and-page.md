@@ -4,10 +4,10 @@
 
 **Blocked by:** 02: Home page: featured products
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The catalogue service lists categories and returns a category page: the category, `topRated` in configured order (unknown IDs skipped), and `others` (the rest of the category, no duplicates). An unknown slug is "not found".
-- [ ] `GET /api/categories` returns 200 with a list of `{slug, name}`.
-- [ ] `GET /api/categories/:slug` returns 200 `{ category, topRated, others }`, 404 for an unknown slug, and 502 when the data source fails.
-- [ ] Web: the header shows the category links on every page, with the current one highlighted. The `/category/:slug` route shows a "Top rated" section and a "More in this category" section using the product grid and product tiles, with loading, error and not-found states.
-- [ ] API tests cover the category list, `topRated`/`others` with no duplicates, a category with no configured top-rated products, the unknown slug, and the 502 response. A web test covers clicking a header category link and seeing both sections.
+- [x] The catalogue service lists categories and returns a category page: the category, `topRated` in configured order (unknown IDs skipped), and `others` (the rest of the category, no duplicates). An unknown slug is "not found".
+- [x] `GET /api/categories` returns 200 with a list of `{slug, name}`.
+- [x] `GET /api/categories/:slug` returns 200 `{ category, topRated, others }`, 404 for an unknown slug, and 502 when the data source fails.
+- [x] Web: the header shows the category links on every page, with the current one highlighted. The `/category/:slug` route shows a "Top rated" section and a "More in this category" section using the product grid and product tiles, with loading, error and not-found states.
+- [x] API tests cover the category list, `topRated`/`others` with no duplicates, a category with no configured top-rated products, the unknown slug, and the 502 response. A web test covers clicking a header category link and seeing both sections.

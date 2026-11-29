@@ -27,3 +27,11 @@ export const productSchema = z.object({
   category: categorySchema,
 });
 export type Product = z.infer<typeof productSchema>;
+
+/** A category's page: the owner's top rated picks first, then every other product in the category. */
+export const categoryPageSchema = z.object({
+  category: categorySchema,
+  topRated: z.array(productSchema),
+  others: z.array(productSchema),
+});
+export type CategoryPage = z.infer<typeof categoryPageSchema>;

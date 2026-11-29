@@ -41,7 +41,8 @@ describe("home page while loading and on failure", () => {
 
     expect(await screen.findByRole("status")).toHaveTextContent("Loading featured products…");
     release();
-    expect(await screen.findAllByRole("listitem")).toHaveLength(5);
+    const featured = await screen.findByRole("region", { name: "Featured products" });
+    expect(await within(featured).findAllByRole("listitem")).toHaveLength(5);
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
@@ -67,7 +68,8 @@ describe("home page while loading and on failure", () => {
     server.use(http.get("/api/featured", () => HttpResponse.json(featuredProducts)));
     await user.click(within(alert).getByRole("button", { name: "Try again" }));
 
-    expect(await screen.findAllByRole("listitem")).toHaveLength(5);
+    const featured = await screen.findByRole("region", { name: "Featured products" });
+    expect(await within(featured).findAllByRole("listitem")).toHaveLength(5);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });

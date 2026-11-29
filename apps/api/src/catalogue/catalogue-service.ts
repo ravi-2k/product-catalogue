@@ -1,4 +1,4 @@
-import type { Product } from "@catalogue/shared";
+import type { Category, CategoryPage, Product } from "@catalogue/shared";
 import type { Logger } from "../logger";
 import type { FeaturedSelection } from "./featured-selection";
 import type { ProductSource } from "./product-source";
@@ -14,9 +14,12 @@ export interface CatalogueServiceDeps {
  * so the data source and the featured selection can change without touching HTTP code.
  */
 export function createCatalogueService({ productSource, featuredSelection, logger }: CatalogueServiceDeps) {
-  /** Resolve configured ids to products, in configured order. A stale id is skipped and logged, never fatal. */
-  function resolveFeatured(ids: string[], products: Product[], list: string): Product[] {
-    const byId = new Map(products.map((p) => [p.id, p]));
+  /**
+   * Resolve configured ids to products, in configured order. An id missing from `candidates` (stale, or in a
+   * different category) is skipped and logged, never fatal.
+   */
+  function resolveFeatured(ids: string[], candidates: Product[], list: string): Product[] {
+    const byId = new Map(candidates.map((p) => [p.id, p]));
     return ids.flatMap((id) => {
       const product = byId.get(id);
       if (!product) {
@@ -35,6 +38,21 @@ export function createCatalogueService({ productSource, featuredSelection, logge
     /** Resolves to `undefined` when no product has this id. */
     getProduct(id: string): Promise<Product | undefined> {
       return productSource.getProduct(id);
+    },
+
+    listCategories(): Promise<Category[]> {
+      return productSource.listCategories();
+    },
+
+    /** Resolves to `undefined` for an unknown category slug. */
+    async getCategoryPage(slug: string): Promise<CategoryPage | undefined> {
+      const category = (await productSource.listCategories()).find((c) => c.slug === slug);
+      if (!category) return undefined;
+
+      const inCategory = (await productSource.listProducts()).filter((p) => p.category.slug === slug);
+      const topRated = resolveFeatured(featuredSelection.categories[slug] ?? [], inCategory, `category:${slug}`);
+      const topRatedIds = new Set(topRated.map((p) => p.id));
+      return { category, topRated, others: inCategory.filter((p) => !topRatedIds.has(p.id)) };
     },
   };
 }

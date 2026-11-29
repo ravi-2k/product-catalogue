@@ -16,5 +16,15 @@ export function catalogueRoutes(catalogue: CatalogueService) {
     res.json(product);
   });
 
+  router.get("/categories", async (_req, res) => {
+    res.json(await catalogue.listCategories());
+  });
+
+  router.get("/categories/:slug", async (req, res) => {
+    const page = await catalogue.getCategoryPage(req.params.slug);
+    if (!page) throw new AppError("NOT_FOUND", "Category not found");
+    res.json(page);
+  });
+
   return router;
 }

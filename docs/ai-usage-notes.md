@@ -28,4 +28,6 @@ A running log kept during the build. `AI_USAGE.md` is written from it in ticket 
 - **Caching is tested through the API seam** (the factory takes `productCacheTtlMs` and wraps the source), not as a separate unit, so no new test seam was needed. Failures are never cached, and concurrent cache misses share one request.
 - **The featured selection is validated by `createApp`** (raw config in, typed out), so "malformed config stops startup" is tested at the agreed API seam.
 - **The Fake Store payload is validated with zod at the adapter boundary.** An upstream format change becomes a clean 502 rather than broken UI.
+- **Ticket 04: earlier tests were too broad.** Adding category links to the header broke 3 earlier web tests that counted *all* list items and links on the page. Instead of updating the counts, the tests were scoped to the area they're about (the featured region, the product article), so they stay correct as the header grows.
+- **Ticket 04: an edge case found while writing the tests.** A featured id configured for a category but belonging to a *different* category is ignored and logged, so a "top rated in Jewelery" list can't show a hard drive.
 - The web API client module was moved from ticket 01 to ticket 02, where its first real consumer (the home page) tests it. Building it in 01 would have been speculative, untested code.

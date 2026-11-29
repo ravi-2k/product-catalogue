@@ -1,4 +1,14 @@
-import { apiErrorBodySchema, productSchema, type ErrorCode, type FieldErrors, type Product } from "@catalogue/shared";
+import {
+  apiErrorBodySchema,
+  categoryPageSchema,
+  categorySchema,
+  productSchema,
+  type Category,
+  type CategoryPage,
+  type ErrorCode,
+  type FieldErrors,
+  type Product,
+} from "@catalogue/shared";
 import { z } from "zod";
 
 /** An API failure the UI can show. `code` drives behaviour; `message` is safe to display. */
@@ -48,4 +58,8 @@ export const api = {
   getFeatured: (signal?: AbortSignal): Promise<Product[]> => request("/featured", z.array(productSchema), { signal }),
   getProduct: (id: string, signal?: AbortSignal): Promise<Product> =>
     request(`/products/${encodeURIComponent(id)}`, productSchema, { signal }),
+  getCategories: (signal?: AbortSignal): Promise<Category[]> =>
+    request("/categories", z.array(categorySchema), { signal }),
+  getCategoryPage: (slug: string, signal?: AbortSignal): Promise<CategoryPage> =>
+    request(`/categories/${encodeURIComponent(slug)}`, categoryPageSchema, { signal }),
 };

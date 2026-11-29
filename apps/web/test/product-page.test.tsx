@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { products } from "./support/fixtures";
@@ -16,7 +16,8 @@ describe("product details page", () => {
     expect(screen.getByRole("img", { name: "Gold Dragon Ring" })).toHaveAttribute("src", products.ring.imageUrl);
     expect(screen.getByText("$695.00")).toBeInTheDocument();
     expect(screen.getByText("Gold Dragon Ring: full description.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Jewelery" })).toHaveAttribute("href", "/category/jewelery");
+    const details = screen.getByRole("article");
+    expect(within(details).getByRole("link", { name: "Jewelery" })).toHaveAttribute("href", "/category/jewelery");
   });
 
   it("tells the customer when the product does not exist", async () => {

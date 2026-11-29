@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { CategoryNav } from "./CategoryNav";
 import styles from "./Header.module.css";
 
 export function Header() {
@@ -8,6 +9,7 @@ export function Header() {
         <Link to="/" className={styles.brand} aria-label="Catalogue home">
           Catalogue
         </Link>
+        <CategoryNav />
       </div>
     </header>
   );
