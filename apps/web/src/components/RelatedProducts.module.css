@@ -1,0 +1,9 @@
+.related {
+  margin-top: var(--space-12);
+  padding-top: var(--space-10);
+  border-top: 1px solid var(--color-border);
+}
+
+.title {
+  margin-bottom: var(--space-5);
+}

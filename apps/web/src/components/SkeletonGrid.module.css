@@ -1,0 +1,110 @@
+.grid,
+.bento {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+}
+
+.bento {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bento > :first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento > :first-child .stage {
+  flex: 1;
+  aspect-ratio: auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stage,
+.line,
+.lineShort,
+.price {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--color-stage) 0%, var(--color-bg) 50%, var(--color-stage) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.stage {
+  aspect-ratio: 1;
+  margin-bottom: var(--space-2);
+}
+
+.lineShort {
+  height: 0.75rem;
+  width: 40%;
+}
+
+.line {
+  height: 0.875rem;
+  width: 85%;
+}
+
+.price {
+  height: 1rem;
+  width: 30%;
+  margin-top: var(--space-2);
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .line,
+  .lineShort,
+  .price {
+    animation: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento > :first-child {
+    grid-row: span 1;
+  }
+
+  .bento > :first-child .stage {
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .bento {
+    gap: var(--space-3);
+  }
+}

@@ -1,0 +1,29 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+}
+
+/* The hero fills a 2×2 block; the four other picks sit beside it in two rows. */
+.bento > :first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+@media (max-width: 960px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento > :first-child {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .bento {
+    gap: var(--space-3);
+  }
+}

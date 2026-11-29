@@ -4,10 +4,10 @@
 
 **Blocked by:** 02: Home page: featured products
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The catalogue service gets a product by ID.
-- [ ] `GET /api/products/:id` returns 200 with the Product, 404 `NOT_FOUND` for an unknown ID, and 502 when the data source fails.
-- [ ] Web: the `/product/:id` route shows the product details page, with loading, error and not-found states. The category is shown as a link to `/category/:slug`.
-- [ ] Clicking a product tile (on the home page) opens the matching details page.
-- [ ] API tests cover the 200, 404 and 502 responses. A web test covers clicking a tile on the home page and seeing the details page with the right content, plus the not-found state.
+- [x] The catalogue service gets a product by ID.
+- [x] `GET /api/products/:id` returns 200 with the Product, 404 `NOT_FOUND` for an unknown ID, and 502 when the data source fails.
+- [x] Web: the `/product/:id` route shows the product details page, with loading, error and not-found states. The category is shown as a link to `/category/:slug`.
+- [x] Clicking a product tile (on the home page) opens the matching details page.
+- [x] API tests cover the 200, 404 and 502 responses. A web test covers clicking a tile on the home page and seeing the details page with the right content, plus the not-found state.

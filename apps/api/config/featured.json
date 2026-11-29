@@ -1,0 +1,9 @@
+{
+  "home": ["1", "5", "9", "15", "13"],
+  "categories": {
+    "mens-clothing": ["3", "1"],
+    "jewelery": ["5", "8"],
+    "electronics": ["9", "14"],
+    "womens-clothing": ["15", "17"]
+  }
+}

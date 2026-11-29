@@ -1,0 +1,13 @@
+.title {
+  margin-bottom: var(--space-2);
+}
+
+.count {
+  margin-bottom: var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.empty {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+}
