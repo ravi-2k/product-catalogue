@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { api } from "../api/client";
+import { EnquiryForm } from "../components/EnquiryForm";
 import { NotFound } from "../components/NotFound";
 import { ErrorState, LoadingState } from "../components/StatusMessages";
 import { useApi } from "../hooks/useApi";
@@ -9,6 +11,7 @@ import styles from "./ProductPage.module.css";
 export function ProductPage() {
   const { id = "" } = useParams();
   const product = useApi((signal) => api.getProduct(id, signal), `product:${id}`);
+  const [enquiring, setEnquiring] = useState(false);
 
   if (product.status === "loading") return <LoadingState label="Loading product…" />;
   if (product.status === "error") {
@@ -31,6 +34,13 @@ export function ProductPage() {
         <h1 className={styles.title}>{p.title}</h1>
         <p className={styles.price}>{formatPrice(p.price)}</p>
         <p className={styles.description}>{p.description}</p>
+        {enquiring ? (
+          <EnquiryForm product={p} />
+        ) : (
+          <button type="button" className={styles.enquire} onClick={() => setEnquiring(true)}>
+            Enquire
+          </button>
+        )}
       </div>
     </article>
   );

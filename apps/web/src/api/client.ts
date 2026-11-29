@@ -1,6 +1,7 @@
 import {
   apiErrorBodySchema,
   categoryPageSchema,
+  enquiryReceivedSchema,
   categorySchema,
   productSchema,
   type Category,
@@ -22,6 +23,16 @@ export class ApiError extends Error {
     super(message);
     this.name = "ApiError";
   }
+}
+
+/** The enquiry exactly as the customer typed it. The API applies the shared enquiry schema (trimming, blanks). */
+export interface EnquiryFormValues {
+  productId: string;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  website: string;
 }
 
 const GENERIC_MESSAGE = "Something went wrong. Please try again later.";
@@ -55,6 +66,12 @@ async function request<T>(path: string, schema: z.ZodType<T>, init: RequestInit 
 }
 
 export const api = {
+  submitEnquiry: (enquiry: EnquiryFormValues) =>
+    request("/enquiries", enquiryReceivedSchema, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(enquiry),
+    }),
   getFeatured: (signal?: AbortSignal): Promise<Product[]> => request("/featured", z.array(productSchema), { signal }),
   search: (term: string, signal?: AbortSignal): Promise<Product[]> =>
     request(`/products?q=${encodeURIComponent(term)}`, z.array(productSchema), { signal }),

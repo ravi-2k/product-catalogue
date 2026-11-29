@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createApp } from "./app";
 import { loadConfig } from "./config";
+import { createSmtpEmailSender } from "./email/smtp-email-sender";
 import { createConsoleLogger } from "./logger";
 import { createFakeStoreProductSource } from "./sources/fake-store-product-source";
 
@@ -24,6 +25,19 @@ function start() {
     }),
     featuredSelection,
     productCacheTtlMs: config.PRODUCT_CACHE_TTL_SECONDS * 1000,
+    emailSender: createSmtpEmailSender({
+      host: config.SMTP_HOST,
+      port: config.SMTP_PORT,
+      secure: config.SMTP_SECURE,
+      user: config.SMTP_USER,
+      password: config.SMTP_PASSWORD,
+    }),
+    enquiries: {
+      salesInbox: config.SALES_INBOX_EMAIL,
+      fromAddress: config.EMAIL_FROM,
+      rateLimitWindowMs: config.ENQUIRY_RATE_LIMIT_WINDOW_MINUTES * 60 * 1000,
+      rateLimitMax: config.ENQUIRY_RATE_LIMIT_MAX,
+    },
   });
 
   const server = app.listen(config.PORT, () => {

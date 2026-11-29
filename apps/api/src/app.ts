@@ -4,7 +4,10 @@ import { createCachedProductSource } from "./catalogue/cached-product-source";
 import { createCatalogueService } from "./catalogue/catalogue-service";
 import { parseFeaturedSelection } from "./catalogue/featured-selection";
 import type { ProductSource } from "./catalogue/product-source";
+import type { EmailSender } from "./email/email-sender";
+import { createEnquiryService, type EnquirySettings } from "./enquiries/enquiry-service";
 import { catalogueRoutes } from "./http/catalogue-routes";
+import { enquiryRoutes, type EnquiryRateLimit } from "./http/enquiry-routes";
 import { errorHandler, notFoundHandler } from "./http/errors";
 import type { Logger } from "./logger";
 
@@ -15,6 +18,8 @@ export interface AppDeps {
   featuredSelection: unknown;
   /** How long product data is cached in memory. 0 (the default) disables caching. */
   productCacheTtlMs?: number;
+  emailSender: EmailSender;
+  enquiries: EnquirySettings & EnquiryRateLimit;
 }
 
 /**
@@ -30,6 +35,13 @@ export function createApp(deps: AppDeps) {
     logger: deps.logger,
   });
 
+  const enquiries = createEnquiryService({
+    catalogue,
+    emailSender: deps.emailSender,
+    settings: deps.enquiries,
+    logger: deps.logger,
+  });
+
   const app = express();
   // The API runs behind one reverse proxy (nginx locally, a load balancer on AWS); trust it for req.ip.
   app.set("trust proxy", 1);
@@ -40,6 +52,7 @@ export function createApp(deps: AppDeps) {
     res.json({ status: "ok" });
   });
   app.use("/api", catalogueRoutes(catalogue));
+  app.use("/api", enquiryRoutes(enquiries, deps.enquiries));
 
   app.use("/api", notFoundHandler);
   app.use(errorHandler(deps.logger));

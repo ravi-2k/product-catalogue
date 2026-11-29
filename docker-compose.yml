@@ -19,9 +19,14 @@ services:
         required: false
     environment:
       PORT: "3000"
+      # Inside the compose network the SMTP server is the mailpit service.
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
 
   # Local stand-in for the sales inbox: catches all SMTP mail and shows it in a web UI.
   mailpit:
     image: axllent/mailpit:v1.34.0
     ports:
       - "${MAILPIT_UI_PORT:-8025}:8025"
+      # SMTP, published so `npm run dev` (API on the host) can send to Mailpit too.
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
