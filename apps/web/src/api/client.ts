@@ -1,0 +1,49 @@
+import { apiErrorBodySchema, productSchema, type ErrorCode, type FieldErrors, type Product } from "@catalogue/shared";
+import { z } from "zod";
+
+/** An API failure the UI can show. `code` drives behaviour; `message` is safe to display. */
+export class ApiError extends Error {
+  constructor(
+    readonly code: ErrorCode | "NETWORK_ERROR",
+    message: string,
+    readonly status?: number,
+    readonly details?: FieldErrors,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+const GENERIC_MESSAGE = "Something went wrong. Please try again later.";
+
+/**
+ * The only place in the web app that knows API URLs. Requests go to the same origin under /api
+ * (nginx or the Vite dev server forwards them), and responses are validated against the shared schemas.
+ */
+async function request<T>(path: string, schema: z.ZodType<T>, init: RequestInit = {}): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(new URL(`/api${path}`, window.location.origin), init);
+  } catch (err) {
+    if (init.signal?.aborted) throw err;
+    throw new ApiError("NETWORK_ERROR", "We couldn't reach the store. Check your connection and try again.");
+  }
+
+  const body: unknown = await res.json().catch(() => undefined);
+  if (!res.ok) {
+    const parsed = apiErrorBodySchema.safeParse(body);
+    if (parsed.success) {
+      const { code, message, details } = parsed.data.error;
+      throw new ApiError(code, message, res.status, details);
+    }
+    throw new ApiError("INTERNAL_ERROR", GENERIC_MESSAGE, res.status);
+  }
+
+  const parsed = schema.safeParse(body);
+  if (!parsed.success) throw new ApiError("INTERNAL_ERROR", GENERIC_MESSAGE, res.status);
+  return parsed.data;
+}
+
+export const api = {
+  getFeatured: (signal?: AbortSignal): Promise<Product[]> => request("/featured", z.array(productSchema), { signal }),
+};

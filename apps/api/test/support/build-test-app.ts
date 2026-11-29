@@ -1,5 +1,6 @@
 import { createApp, type AppDeps } from "../../src/app";
 import type { Logger } from "../../src/logger";
+import { createFakeProductSource, defaultFeaturedSelection } from "./catalogue-fakes";
 
 /** A logger that records instead of printing, so tests stay quiet and can assert on warnings. */
 export function createRecordingLogger() {
@@ -14,5 +15,10 @@ export function createRecordingLogger() {
 
 /** Build the real app through its public factory, with test doubles for external systems only. */
 export function buildTestApp(overrides: Partial<AppDeps> = {}) {
-  return createApp({ logger: createRecordingLogger().logger, ...overrides });
+  return createApp({
+    logger: createRecordingLogger().logger,
+    productSource: createFakeProductSource().source,
+    featuredSelection: defaultFeaturedSelection,
+    ...overrides,
+  });
 }

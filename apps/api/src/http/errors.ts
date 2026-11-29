@@ -1,5 +1,6 @@
 import type { ApiErrorBody, ErrorCode, FieldErrors } from "@catalogue/shared";
 import type { ErrorRequestHandler, RequestHandler } from "express";
+import { UpstreamUnavailableError } from "../catalogue/product-source";
 import type { Logger } from "../logger";
 
 const statusByCode: Record<ErrorCode, number> = {
@@ -51,6 +52,9 @@ export function errorHandler(logger: Logger): ErrorRequestHandler {
 
 function toAppError(err: unknown): AppError {
   if (err instanceof AppError) return err;
+  if (err instanceof UpstreamUnavailableError) {
+    return new AppError("UPSTREAM_UNAVAILABLE", "Product information is temporarily unavailable. Please try again shortly.");
+  }
   // Errors raised by Express's own middleware (e.g. body-parser) carry a 4xx status and a `type`.
   if (isHttpError(err) && err.status >= 400 && err.status < 500) {
     if (err.status === 413) return new AppError("VALIDATION_ERROR", "Request body is too large");
