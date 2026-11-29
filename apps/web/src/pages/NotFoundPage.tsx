@@ -1,11 +1,5 @@
-import { Link } from "react-router";
+import { NotFound } from "../components/NotFound";
 
 export function NotFoundPage() {
-  return (
-    <section>
-      <h1>Page not found</h1>
-      <p>We couldn&apos;t find the page you were looking for.</p>
-      <Link to="/">Back to the home page</Link>
-    </section>
-  );
+  return <NotFound title="Page not found" message="We couldn't find the page you were looking for." />;
 }

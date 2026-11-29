@@ -4,12 +4,15 @@ import { UpstreamUnavailableError } from "../src/catalogue/product-source";
 import { buildTestApp, createRecordingLogger } from "./support/build-test-app";
 import { createFakeProductSource } from "./support/catalogue-fakes";
 
+/** Every endpoint that reads product data must degrade the same way. */
+const productDataEndpoints = ["/api/featured", "/api/products/1"];
+
 describe("when the product data source fails", () => {
-  it("answers 502 UPSTREAM_UNAVAILABLE without exposing the internal cause", async () => {
+  it.each(productDataEndpoints)("%s answers 502 UPSTREAM_UNAVAILABLE without exposing the cause", async (path) => {
     const fake = createFakeProductSource();
     fake.failWith(new UpstreamUnavailableError("fakestoreapi.com timed out after 5000ms"));
 
-    const res = await request(buildTestApp({ productSource: fake.source })).get("/api/featured");
+    const res = await request(buildTestApp({ productSource: fake.source })).get(path);
 
     expect(res.status).toBe(502);
     expect(res.body).toEqual({

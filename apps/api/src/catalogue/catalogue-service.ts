@@ -31,6 +31,11 @@ export function createCatalogueService({ productSource, featuredSelection, logge
     async getFeatured(): Promise<Product[]> {
       return resolveFeatured(featuredSelection.home, await productSource.listProducts(), "home");
     },
+
+    /** Resolves to `undefined` when no product has this id. */
+    getProduct(id: string): Promise<Product | undefined> {
+      return productSource.getProduct(id);
+    },
   };
 }
 

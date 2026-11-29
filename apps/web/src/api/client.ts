@@ -46,4 +46,6 @@ async function request<T>(path: string, schema: z.ZodType<T>, init: RequestInit 
 
 export const api = {
   getFeatured: (signal?: AbortSignal): Promise<Product[]> => request("/featured", z.array(productSchema), { signal }),
+  getProduct: (id: string, signal?: AbortSignal): Promise<Product> =>
+    request(`/products/${encodeURIComponent(id)}`, productSchema, { signal }),
 };
