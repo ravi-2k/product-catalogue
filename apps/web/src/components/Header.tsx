@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { CategoryNav } from "./CategoryNav";
+import { SearchForm } from "./SearchForm";
 import styles from "./Header.module.css";
 
 export function Header() {
@@ -10,6 +11,7 @@ export function Header() {
           Catalogue
         </Link>
         <CategoryNav />
+        <SearchForm />
       </div>
     </header>
   );

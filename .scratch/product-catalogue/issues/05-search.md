@@ -4,9 +4,9 @@
 
 **Blocked by:** 02: Home page: featured products
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The catalogue service's search trims the term and matches it case-insensitively against title, description and category name.
-- [ ] `GET /api/products` returns 200 with all products when `q` is missing, and only the matches when `q` is given. A blank `q`, or one over 100 characters, returns 400 `VALIDATION_ERROR`. A data source failure returns 502.
-- [ ] Web: a search form in the header (a labelled, controlled input) submits on the button or Enter and goes to `/search?q=`. A blank submit shows a hint and doesn't navigate. The results page shows the product grid, has an empty state, and pre-fills the input with the current term.
-- [ ] API tests cover matching on title, description and category, case-insensitivity, trimming, no matches, and blank and over-long terms. Web tests cover typing a term, clicking search and seeing only the matching tiles, Enter also searching, and the blank-search hint.
+- [x] The catalogue service's search trims the term and matches it case-insensitively against title, description and category name.
+- [x] `GET /api/products` returns 200 with all products when `q` is missing, and only the matches when `q` is given. A blank `q`, or one over 100 characters, returns 400 `VALIDATION_ERROR`. A data source failure returns 502.
+- [x] Web: a search form in the header (a labelled, controlled input) submits on the button or Enter and goes to `/search?q=`. A blank submit shows a hint and doesn't navigate. The results page shows the product grid, has an empty state, and pre-fills the input with the current term.
+- [x] API tests cover matching on title, description and category, case-insensitivity, trimming, no matches, and blank and over-long terms. Web tests cover typing a term, clicking search and seeing only the matching tiles, Enter also searching, and the blank-search hint.

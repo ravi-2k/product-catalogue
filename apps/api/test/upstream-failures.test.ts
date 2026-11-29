@@ -5,7 +5,7 @@ import { buildTestApp, createRecordingLogger } from "./support/build-test-app";
 import { createFakeProductSource } from "./support/catalogue-fakes";
 
 /** Every endpoint that reads product data must degrade the same way. */
-const productDataEndpoints = ["/api/featured", "/api/products/1", "/api/categories", "/api/categories/jewelery"];
+const productDataEndpoints = ["/api/featured", "/api/products/1", "/api/categories", "/api/categories/jewelery", "/api/products?q=ring"];
 
 describe("when the product data source fails", () => {
   it.each(productDataEndpoints)("%s answers 502 UPSTREAM_UNAVAILABLE without exposing the cause", async (path) => {

@@ -35,6 +35,20 @@ export function createCatalogueService({ productSource, featuredSelection, logge
       return resolveFeatured(featuredSelection.home, await productSource.listProducts(), "home");
     },
 
+    /**
+     * Every product whose title, description or category name contains `term`, ignoring case.
+     * Without a term, every product. Plain substring matching is enough for ~20 products; a search engine
+     * (e.g. OpenSearch) can replace this behind the same method.
+     */
+    async search(term?: string): Promise<Product[]> {
+      const products = await productSource.listProducts();
+      if (!term) return products;
+      const needle = term.toLowerCase();
+      return products.filter((p) =>
+        [p.title, p.description, p.category.name].some((text) => text.toLowerCase().includes(needle)),
+      );
+    },
+
     /** Resolves to `undefined` when no product has this id. */
     getProduct(id: string): Promise<Product | undefined> {
       return productSource.getProduct(id);
