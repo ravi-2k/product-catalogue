@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03, 04, 05, 06
 
-**Status:** ready-for-agent
+**Status:** in progress (docs drafted; time spent, push and PR pending)
 
 - [ ] README:
   - the chosen client and backend, and why
