@@ -1,22 +1,76 @@
 .header {
-  background: var(--color-surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-header-bg);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
 }
 
 .inner {
   max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: var(--space-3) var(--space-4);
-  display: flex;
+  padding: 0 var(--space-6);
+  min-height: var(--header-height);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "brand nav search";
   align-items: center;
-  gap: var(--space-6);
-  flex-wrap: wrap;
+  column-gap: var(--space-8);
 }
 
 .brand {
+  grid-area: brand;
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
   color: var(--color-text);
   text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.nav {
+  grid-area: nav;
+  min-width: 0;
+}
+
+.search {
+  grid-area: search;
+  /* Grid items default to min-width:auto, which let the search field push past the screen edge. */
+  min-width: 0;
+}
+
+/* Tablet & mobile: brand and search on one row, categories scroll horizontally underneath. */
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "brand search"
+      "nav nav";
+    row-gap: var(--space-2);
+    padding: var(--space-3) var(--space-4) 0;
+  }
+
+  .search {
+    justify-self: end;
+    width: 100%;
+    max-width: 22rem;
+  }
+}
+
+/* Phones: search gets its own full-width row so the field and its button always fit. */
+@media (max-width: 560px) {
+  .inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "search"
+      "nav";
+  }
+
+  .search {
+    justify-self: stretch;
+    max-width: none;
+  }
 }

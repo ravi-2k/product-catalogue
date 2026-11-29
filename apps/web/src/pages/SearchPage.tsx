@@ -4,6 +4,7 @@ import { api } from "../api/client";
 import { ProductGrid } from "../components/ProductGrid";
 import { ErrorState, LoadingState } from "../components/StatusMessages";
 import { useApi } from "../hooks/useApi";
+import styles from "./SearchPage.module.css";
 
 export function SearchPage() {
   const [params] = useSearchParams();
@@ -12,8 +13,8 @@ export function SearchPage() {
   if (!term.success) {
     return (
       <section>
-        <h1>Search</h1>
-        <p>Enter a search term above to find products.</p>
+        <h1 className={styles.title}>Search</h1>
+        <p className={styles.empty}>Enter a search term above to find products.</p>
       </section>
     );
   }
@@ -25,14 +26,19 @@ function SearchResults({ term }: { term: string }) {
 
   return (
     <section aria-labelledby="results-heading">
-      <h1 id="results-heading">{`Results for "${term}"`}</h1>
+      <h1 id="results-heading" className={styles.title}>{`Results for "${term}"`}</h1>
       {results.status === "loading" && <LoadingState label="Searching…" />}
       {results.status === "error" && <ErrorState error={results.error} onRetry={results.retry} />}
       {results.status === "success" &&
         (results.data.length > 0 ? (
-          <ProductGrid products={results.data} />
+          <>
+            <p className={styles.count}>
+              {results.data.length === 1 ? "1 product" : `${results.data.length} products`}
+            </p>
+            <ProductGrid products={results.data} />
+          </>
         ) : (
-          <p>{`No products match "${term}". Try a different word.`}</p>
+          <p className={styles.empty}>{`No products match "${term}". Try a different word.`}</p>
         ))}
     </section>
   );

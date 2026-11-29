@@ -83,15 +83,17 @@ export function EnquiryForm({ product }: { product: Product }) {
         </p>
       )}
 
-      <div className={styles.field}>
-        <label htmlFor={`${id}-name`}>Name</label>
-        <input type="text" autoComplete="name" autoFocus {...fieldProps("name")} />
-        {errorFor("name")}
-      </div>
-      <div className={styles.field}>
-        <label htmlFor={`${id}-email`}>Email</label>
-        <input type="email" autoComplete="email" {...fieldProps("email")} />
-        {errorFor("email")}
+      <div className={styles.row}>
+        <div className={styles.field}>
+          <label htmlFor={`${id}-name`}>Name</label>
+          <input type="text" autoComplete="name" autoFocus {...fieldProps("name")} />
+          {errorFor("name")}
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`${id}-email`}>Email</label>
+          <input type="email" autoComplete="email" {...fieldProps("email")} />
+          {errorFor("email")}
+        </div>
       </div>
       <div className={styles.field}>
         <label htmlFor={`${id}-phone`}>Phone (optional)</label>

@@ -3,15 +3,32 @@ import { Link } from "react-router";
 import { formatPrice } from "../lib/format";
 import styles from "./ProductTile.module.css";
 
-export function ProductTile({ product }: { product: Product }) {
+/**
+ * A framed product card. Every image sits in an identical stage, the title has a fixed two-line slot and the
+ * price is pinned to the bottom, so cards line up across a row whatever the product photo looks like.
+ * The `hero` variant is the large card at the start of the home page's featured layout.
+ */
+export function ProductTile({
+  product,
+  variant = "default",
+  showCategory = true,
+}: {
+  product: Product;
+  variant?: "default" | "hero";
+  /** Off on a category page, where every card would repeat the page's own category. */
+  showCategory?: boolean;
+}) {
   return (
-    <li className={styles.tile}>
+    <li className={variant === "hero" ? `${styles.tile} ${styles.hero}` : styles.tile}>
       <Link to={`/product/${encodeURIComponent(product.id)}`} className={styles.link}>
-        <div className={styles.imageWrap}>
+        <div className={styles.stage}>
           <img src={product.imageUrl} alt={product.title} loading="lazy" className={styles.image} />
         </div>
-        <span className={styles.title}>{product.title}</span>
-        <span className={styles.price}>{formatPrice(product.price)}</span>
+        <div className={styles.body}>
+          {showCategory && <span className={styles.category}>{product.category.name}</span>}
+          <span className={styles.title}>{product.title}</span>
+          <span className={styles.price}>{formatPrice(product.price)}</span>
+        </div>
       </Link>
     </li>
   );

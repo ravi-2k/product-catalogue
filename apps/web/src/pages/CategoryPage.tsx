@@ -21,17 +21,21 @@ export function CategoryPage() {
   const { category, topRated, others } = page.data;
   return (
     <>
-      <h1>{category.name}</h1>
+      <h1 className={styles.title}>{category.name}</h1>
       {topRated.length > 0 && (
         <section aria-labelledby="top-rated-heading" className={styles.section}>
-          <h2 id="top-rated-heading">Top rated</h2>
-          <ProductGrid products={topRated} />
+          <h2 id="top-rated-heading" className={styles.sectionTitle}>
+            Top rated
+          </h2>
+          <ProductGrid products={topRated} showCategory={false} />
         </section>
       )}
       {others.length > 0 && (
         <section aria-labelledby="more-heading" className={styles.section}>
-          <h2 id="more-heading">More in {category.name}</h2>
-          <ProductGrid products={others} />
+          <h2 id="more-heading" className={styles.sectionTitle}>
+            More in {category.name}
+          </h2>
+          <ProductGrid products={others} showCategory={false} />
         </section>
       )}
     </>

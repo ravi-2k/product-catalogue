@@ -44,6 +44,10 @@ export function SearchForm() {
 
   return (
     <form role="search" onSubmit={onSubmit} onBlur={onBlur} className={styles.form} noValidate>
+      <svg className={styles.icon} viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" strokeWidth="1.75" />
+        <path d="M13 13l4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      </svg>
       <input
         ref={inputRef}
         type="search"

@@ -2,9 +2,27 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
+  animation: open var(--duration-medium) var(--ease-out);
+}
+
+/* Opening the form shows what changed: it eases in where the button was. */
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .field {
@@ -15,46 +33,64 @@
 
 .field label {
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
 }
 
 .input {
-  font: inherit;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
+  transition:
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-subtle);
 }
 
 .input[aria-invalid="true"] {
   border-color: var(--color-danger);
 }
 
+.input[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-danger-surface);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 6rem;
+}
+
 .fieldError {
-  margin: 0;
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
   color: var(--color-danger);
 }
 
 .formError {
-  margin: 0;
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--color-danger-surface);
   color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .submit {
   align-self: flex-start;
-  font: inherit;
-  font-weight: var(--font-weight-bold);
-  padding: var(--space-2) var(--space-6);
+  padding: var(--space-3) var(--space-8);
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
+  transition: background-color var(--duration-fast) ease;
 }
 
 .submit:hover:not(:disabled) {
@@ -67,11 +103,12 @@
 }
 
 .thanks {
-  margin: var(--space-4) 0 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
   background: var(--color-success-surface);
   color: var(--color-success);
+  font-weight: var(--font-weight-medium);
+  animation: open var(--duration-medium) var(--ease-out);
 }
 
 /* Visually hidden and unfocusable, but still present in the DOM for bots to fill. */

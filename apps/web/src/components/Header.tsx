@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { CategoryNav } from "./CategoryNav";
-import { SearchForm } from "./SearchForm";
 import styles from "./Header.module.css";
+import { SearchForm } from "./SearchForm";
 
 export function Header() {
   return (
@@ -10,8 +10,12 @@ export function Header() {
         <Link to="/" className={styles.brand} aria-label="Catalogue home">
           Catalogue
         </Link>
-        <CategoryNav />
-        <SearchForm />
+        <div className={styles.nav}>
+          <CategoryNav />
+        </div>
+        <div className={styles.search}>
+          <SearchForm />
+        </div>
       </div>
     </header>
   );

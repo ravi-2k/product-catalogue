@@ -24,23 +24,45 @@ export function ProductPage() {
   const p = product.data;
   return (
     <article className={styles.product}>
-      <div className={styles.imageWrap}>
-        <img src={p.imageUrl} alt={p.title} className={styles.image} />
+      <div className={styles.gallery}>
+        <div className={styles.stage}>
+          <img src={p.imageUrl} alt={p.title} className={styles.image} />
+        </div>
       </div>
+
       <div className={styles.info}>
-        <Link to={`/category/${p.category.slug}`} className={styles.category}>
-          {p.category.name}
-        </Link>
+        <nav aria-label="Breadcrumb">
+          <ol className={styles.breadcrumb}>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
+            <li>
+              <Link to={`/category/${p.category.slug}`}>{p.category.name}</Link>
+            </li>
+          </ol>
+        </nav>
+
         <h1 className={styles.title}>{p.title}</h1>
         <p className={styles.price}>{formatPrice(p.price)}</p>
         <p className={styles.description}>{p.description}</p>
-        {enquiring ? (
-          <EnquiryForm product={p} />
-        ) : (
-          <button type="button" className={styles.enquire} onClick={() => setEnquiring(true)}>
-            Enquire
-          </button>
-        )}
+
+        <section className={styles.enquiry} aria-labelledby="enquiry-heading">
+          <h2 id="enquiry-heading" className={styles.enquiryTitle}>
+            Interested in this product?
+          </h2>
+          {enquiring ? (
+            <EnquiryForm product={p} />
+          ) : (
+            <>
+              <p className={styles.enquiryText}>
+                Send us your details and our sales team will get back to you about it.
+              </p>
+              <button type="button" className={styles.enquire} onClick={() => setEnquiring(true)}>
+                Enquire
+              </button>
+            </>
+          )}
+        </section>
       </div>
     </article>
   );
