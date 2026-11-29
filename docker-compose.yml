@@ -1,0 +1,27 @@
+# One command for the reviewer: `cp .env.example .env && docker compose up --build`
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3000"
+
+  # Local stand-in for the sales inbox: catches all SMTP mail and shows it in a web UI.
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"

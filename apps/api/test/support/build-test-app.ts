@@ -1,0 +1,18 @@
+import { createApp, type AppDeps } from "../../src/app";
+import type { Logger } from "../../src/logger";
+
+/** A logger that records instead of printing, so tests stay quiet and can assert on warnings. */
+export function createRecordingLogger() {
+  const entries: { level: "info" | "warn" | "error"; message: string; meta?: unknown }[] = [];
+  const logger: Logger = {
+    info: (message, meta) => entries.push({ level: "info", message, meta }),
+    warn: (message, meta) => entries.push({ level: "warn", message, meta }),
+    error: (message, meta) => entries.push({ level: "error", message, meta }),
+  };
+  return { logger, entries };
+}
+
+/** Build the real app through its public factory, with test doubles for external systems only. */
+export function buildTestApp(overrides: Partial<AppDeps> = {}) {
+  return createApp({ logger: createRecordingLogger().logger, ...overrides });
+}
