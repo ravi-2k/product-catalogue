@@ -21,7 +21,8 @@ Also see: [DECISIONS.md](DECISIONS.md) (assumptions, cuts, how it grows) · [AI_
 **Prerequisites:** Docker Desktop (or Docker Engine with Compose v2). Nothing else; no accounts or paid services.
 
 ```bash
-git clone <repo-url> product-catalogue && cd product-catalogue
+git clone https://github.com/ravi-2k/product-catalogue.git && cd product-catalogue
+git checkout feat/product-catalogue   # the work is on this branch (open PR into main)
 cp .env.example .env
 docker compose up --build
 ```

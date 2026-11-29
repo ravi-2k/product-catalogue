@@ -81,13 +81,12 @@ The work followed a fixed pipeline, and every artefact is committed:
 
 ## Time spent
 
-> ⚠️ **Draft: to be confirmed by Ravi.** The figures below are worked out from file and commit timestamps and cover active work only; breaks are excluded.
+**About 3h 45m in total**: over the 2–3 hour time-box by roughly 45 minutes. Most of the overrun went into reviewing: hands-on testing found two real bugs, and a UI polish round followed.
 
-| Phase | Approx. time | What |
+| Phase | Time | What |
 |---|---|---|
-| Planning | ~1h 10m | Reading the brief, installing skills, grilling (20 decisions), spec, tickets |
-| Building | ~1h | Tickets 01–06, test-first, each checked against the running stack |
-| Testing and reviewing (manual) | _TBC_ | Hands-on testing: found the 502 and the search-hint bug |
-| UI polish and follow-ups | _TBC_ | Design options, bento/framed cards, responsive fixes, 9 UX follow-ups |
-| Docs and PR | _TBC_ | README, DECISIONS, AI_USAGE, PR |
-| **Total** | **_TBC_** | |
+| Planning | ~1h 15m | Reading the brief, setting up skills, grilling (20 decisions), spec, ticket breakdown |
+| Building | ~30m | Directing the test-first build of tickets 01–06 (the AI wrote the code; each ticket checked against the running stack) |
+| Testing | ~30m | Hands-on testing of every criterion in the browser and Mailpit: found the nginx 502 and the search-hint bug |
+| Reviewing | ~1h 30m | Reviewing code and docs, the design discussion and UI polish round, 9 UX follow-ups, final docs and PR |
+| **Total** | **~3h 45m** | |
